@@ -2,7 +2,7 @@
 
 > Локальная веб-панель для **Codex CLI**: лимиты, квоты, сессии, системные метрики и Image Studio — в одном интерфейсе. Работает standalone (демо) или с опциональным локальным пулом аккаунтов OpenCodex.
 
-![dashboard](docs/screenshots/dashboard.png)
+![dashboard](docs/screenshots/dashboard-dark.png)
 
 <p align="center">
   <a href="#установка"><b>Установка за 1 команду</b></a> ·
@@ -110,11 +110,15 @@ npm run demo      # демо-режим
 
 | Дашборд | Модели и изображения |
 |---|---|
-| ![dashboard](docs/screenshots/dashboard.webp) | ![model-tools](docs/screenshots/model-tools.webp) |
+| ![dashboard](docs/screenshots/dashboard-dark.webp) | ![model-tools](docs/screenshots/model-tools-dark.webp) |
 
-Полная страница:
+| Пул аккаунтов (опция) | Сессии и система |
+|---|---|
+| ![pool](docs/screenshots/pool-dark.webp) | ![sessions](docs/screenshots/sessions-dark.webp) |
 
-![full-page](docs/screenshots/full-page.png)
+Полная страница (тёмная тема):
+
+![full-page](docs/screenshots/full-page-dark.png)
 
 ---
 
