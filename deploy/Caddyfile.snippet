@@ -1,0 +1,56 @@
+# Codex Pulse — пример закрытой панели через Caddy
+#
+# ЗАМЕНИТЕ значения:
+#   - YOUR_DOMAIN   на ваш домен (например pulse.example.com)
+#   - ВСЕ.ЗАМЕНИТЕ.ХЕШ  на результат:  caddy hash-password
+#   - USERNAME      на ваш логин Basic Auth
+#
+# Панель всегда слушает только 127.0.0.1:8765. Извне — только Caddy с TLS.
+
+YOUR_DOMAIN {
+	tls admin@example.com
+	encode zstd gzip
+
+	@protected {
+		not path /claim/* /claim.js /styles.css /share/*
+	}
+
+	basicauth @protected {
+		USERNAME ВСЕ.ЗАМЕНИТЕ.ХЕШ
+	}
+
+	@sensitive path /.codex/* /.git/* /.env* /auth.json /*/auth.json /config.toml /history.jsonl /sessions/* /deploy/* /package.json /src/*
+	respond @sensitive 404
+
+	request_body {
+		max_size 32KB
+	}
+
+	reverse_proxy 127.0.0.1:8765 {
+		header_up -Authorization
+		header_up -Cookie
+		header_up X-Authenticated-User {http.auth.user.id}
+		header_up X-Real-IP {remote_host}
+
+		transport http {
+			dial_timeout 3s
+			response_header_timeout 35s
+			keepalive 30s
+		}
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		Content-Security-Policy "default-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'"
+		Cross-Origin-Opener-Policy "same-origin"
+		Cross-Origin-Resource-Policy "same-origin"
+		Permissions-Policy "accelerometer=(), camera=(), geolocation=(), gyroscope=(), microphone=(), payment=(), usb=()"
+		Referrer-Policy "no-referrer"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Cache-Control "no-store, max-age=0"
+		Pragma "no-cache"
+		-Server
+		-X-Powered-By
+	}
+}

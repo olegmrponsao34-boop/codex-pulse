@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+case "${1:-}" in
+  --list)
+    exec /usr/local/bin/codex-profile list
+    ;;
+  --profile)
+    if [[ $# -lt 2 ]]; then
+      echo "Ошибка: после --profile укажите id профиля" >&2
+      exit 2
+    fi
+    profile="$2"
+    shift 2
+    exec /usr/local/bin/codex-profile cli "$profile" -- "$@"
+    ;;
+  --active)
+    shift
+    exec /usr/local/bin/codex-profile cli -- "$@"
+    ;;
+  --auto)
+    shift
+    exec /usr/local/bin/codex-profile auto -- "$@"
+    ;;
+  *)
+    exec /usr/local/bin/codex-profile auto -- "$@"
+    ;;
+esac

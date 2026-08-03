@@ -1,0 +1,31 @@
+# Data / state
+data/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+
+# Secrets
+.env
+.env.*
+auth.json
+**/auth.json
+admin-api-token
+service-api-token
+*.pem
+*.key
+.codex-pulse-access
+
+# Node
+node_modules/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
